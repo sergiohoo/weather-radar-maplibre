@@ -125,9 +125,12 @@ export function useRadarMap(container: Ref<HTMLElement | null>, inputs: RadarMap
     map.touchZoomRotate.disableRotation()
 
     map.on('error', (e) => {
-      // Style failed to load -> fall back once to the MapLibre demo tiles.
-      const msg = String(e.error?.message ?? '')
-      if (!mapReady.value && !basemapFallback.value && /style|fetch|Failed/i.test(msg)) {
+      // Only a failed *style* fetch triggers the fallback; tile errors are ignored.
+      const isStyleError =
+        !(e as unknown as { sourceId?: string }).sourceId &&
+        !mapReady.value &&
+        !map?.isStyleLoaded()
+      if (isStyleError && !basemapFallback.value) {
         basemapFallback.value = true
         map?.setStyle(FALLBACK_STYLE)
       }
@@ -138,6 +141,12 @@ export function useRadarMap(container: Ref<HTMLElement | null>, inputs: RadarMap
       applied.fill(0)
       mapReady.value = true
       applyOpacity()
+    })
+    // Compact attribution opens by default on wide screens; start it collapsed.
+    map.once('load', () => {
+      const el = map?.getContainer().querySelector('.maplibregl-ctrl-attrib')
+      el?.classList.remove('maplibregl-compact-show')
+      el?.removeAttribute('open')
     })
     map.on('sourcedata', updateReady)
     map.on('idle', updateReady)

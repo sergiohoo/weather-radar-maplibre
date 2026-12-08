@@ -163,13 +163,22 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   right: var(--gap);
   bottom: var(--gap);
   display: grid;
-  gap: var(--gap);
+  grid-template-columns: 1fr 1fr;
+  gap: 10px var(--gap);
   padding: var(--gap);
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   max-height: 60%;
   overflow: auto;
+}
+.cell-timeline,
+.cell-credit {
+  grid-column: 1 / -1;
+}
+.cell-layers,
+.cell-legend {
+  grid-column: span 1;
 }
 .credit {
   margin: 0;
@@ -180,6 +189,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 .credit a {
   color: var(--accent);
 }
+@media (max-width: 599px) {
+  .cell-credit {
+    display: none; /* credits stay in the map's attribution control on small screens */
+  }
+}
 @media (min-width: 900px) {
   .dock {
     left: 50%;
@@ -189,8 +203,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
     grid-template-columns: 1.5fr 1fr 1fr;
     align-items: start;
   }
-  .cell-credit {
-    grid-column: 1 / -1;
+  .cell-timeline,
+  .cell-layers,
+  .cell-legend {
+    grid-column: auto;
   }
 }
 </style>
