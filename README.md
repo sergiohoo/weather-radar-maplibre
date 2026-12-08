@@ -6,6 +6,8 @@ dBZ legend. No backend, no API keys.
 
 ![Radar Loop screenshot](docs/screenshot.png)
 
+**Live demo:** https://sergiohoo.github.io/weather-radar-maplibre/
+
 ## Features
 
 - Smooth 11-frame loop (−50 min … now) with play/pause, scrub slider, 0.5× / 1× / 2×

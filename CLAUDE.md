@@ -13,7 +13,7 @@ No backend, no API keys. Radar: IEM NEXRAD N0Q tiles. Basemap: OpenFreeMap `dark
 - `npm run dev` — dev server (http://localhost:5173)
 - `npm run test` — Vitest (pure logic in `src/lib`)
 - `npm run lint` / `npm run format`
-- `npm run build` — `vue-tsc --noEmit && vite build`; `base` is `/demo-radar/` for Pages (`VITE_BASE` overrides)
+- `npm run build` — `vue-tsc --noEmit && vite build`; `base` is `/weather-radar-maplibre/` for Pages (`VITE_BASE` overrides)
 
 ## Conventions
 
