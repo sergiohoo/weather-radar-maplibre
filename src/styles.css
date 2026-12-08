@@ -1,0 +1,61 @@
+:root {
+  --bg: #0f1720;
+  --panel: #0f1720;
+  --border: #2b3a4a;
+  --text: #e8eef5;
+  --muted: #a9b6c4; /* 8.4:1 on --panel */
+  --accent: #4cc2ff; /* 9.0:1 on --panel */
+  --on-accent: #04121c;
+  --radius: 10px;
+  --gap: 12px;
+  color-scheme: dark;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.maplibregl-ctrl-attrib {
+  font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
