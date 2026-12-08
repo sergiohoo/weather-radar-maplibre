@@ -5,6 +5,6 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig(({ command }) => ({
   base: command === 'build' ? (process.env.VITE_BASE ?? '/demo-radar/') : '/',
   plugins: [vue()],
-  build: { chunkSizeWarningLimit: 1100 },
+  build: { chunkSizeWarningLimit: 1300 },
   test: { environment: 'node', include: ['src/**/*.test.ts'] },
 }))
