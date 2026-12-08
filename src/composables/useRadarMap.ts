@@ -1,6 +1,12 @@
 import * as maplibregl from 'maplibre-gl'
+// MapLibre 6 resolves its worker with `new URL('./maplibre-gl-worker.mjs', import.meta.url)` at
+// runtime, which Vite cannot see, so the worker is never emitted in production. Import it
+// explicitly (`?worker&url` bundles it as its own entry, honouring `base`) and hand it over.
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import { onBeforeUnmount, onMounted, ref, watch, type Ref } from 'vue'
 import { RADAR_MAX_ZOOM, buildFrames, tileUrl } from '../lib/radarFrames'
+
+maplibregl.setWorkerUrl(workerUrl)
 
 export const BASEMAP_STYLE = 'https://tiles.openfreemap.org/styles/dark'
 export const FALLBACK_STYLE = 'https://demotiles.maplibre.org/style.json'
@@ -141,6 +147,12 @@ export function useRadarMap(container: Ref<HTMLElement | null>, inputs: RadarMap
       applied.fill(0)
       mapReady.value = true
       applyOpacity()
+    })
+    // The OpenFreeMap style references a sprite icon it does not ship; supply a blank one.
+    map.setMissingStyleImageResolver((id) => {
+      if (map && !map.hasImage(id)) {
+        map.addImage(id, { width: 1, height: 1, data: new Uint8Array(4) })
+      }
     })
     // Compact attribution opens by default on wide screens; start it collapsed.
     map.once('load', () => {
