@@ -5,6 +5,8 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig(({ command }) => ({
   base: command === 'build' ? (process.env.VITE_BASE ?? '/demo-radar/') : '/',
   plugins: [vue()],
+  // maplibre-gl 6 spawns its worker via new URL(import.meta.url); pre-bundling breaks that path in dev.
+  optimizeDeps: { exclude: ['maplibre-gl'] },
   build: { chunkSizeWarningLimit: 1300 },
   test: { environment: 'node', include: ['src/**/*.test.ts'] },
 }))
