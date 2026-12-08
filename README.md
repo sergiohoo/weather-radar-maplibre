@@ -1,5 +1,7 @@
 # Radar Loop
 
+[![Radar Loop animated demo](docs/images/demo.gif)](https://sergiohoo.github.io/weather-radar-maplibre/)
+
 An animated US NEXRAD weather-radar loop built with **MapLibre GL JS**, **Vue 3** and **TypeScript**.
 Last 50 minutes in 5-minute frames, with a scrubbable timeline, speed control, layer opacity and a
 dBZ legend. No backend, no API keys.
