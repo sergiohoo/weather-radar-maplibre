@@ -17,3 +17,5 @@ jobs:
       - run: npm run format:check
       - run: npm run test
       - run: npm run build
+      - name: Check MapLibre worker is emitted
+        run: bash scripts/check-worker.sh

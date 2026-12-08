@@ -24,6 +24,8 @@ jobs:
       - run: npm run build
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
+      - name: Check MapLibre worker is emitted
+        run: bash scripts/check-worker.sh
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
